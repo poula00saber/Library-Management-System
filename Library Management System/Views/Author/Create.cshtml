@@ -1,0 +1,41 @@
+﻿@model Author
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create New Author</h1>
+
+<br />
+<br />  
+
+<form asp-action="Create">
+    <div class="form-group">
+
+        <label class="col-fom-label" asp-for="Name"></label>
+        <input  asp-for="Name" class="form-control"/>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+
+        <label class="col-fom-label" asp-for="Biography"></label>
+        <input asp-for="Biography" class="form-control" />
+        <span asp-validation-for="Biography" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+
+        <label class="col-fom-label" asp-for="BirthYear"></label>
+        <input asp-for="BirthYear" class="form-control" />
+        <span asp-validation-for="BirthYear" class="text-danger"></span>
+    </div>
+
+   
+
+
+    <br />
+
+    <input type="submit" class="btn btn-success"/> | <a asp-action="Index" class="btn btn-light">Back to List</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

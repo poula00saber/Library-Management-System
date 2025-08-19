@@ -1,0 +1,27 @@
+﻿@model Author
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Are you sure to Delete this Author?</h1>
+
+
+<form asp-action="Delete">
+    <div asp-validation-summary="All"></div>
+<div class="form-group">
+    <label class="col-form-label" asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" readonly />
+</div>
+<div class="form-group">
+    <label class="col-form-label" asp-for="Biography"></label>
+    <input asp-for="Biography" class="form-control" readonly />
+</div>
+<div class="form-group">
+    <label class="col-form-label" asp-for="BirthYear"></label>
+    <input asp-for="BirthYear" class="form-control" readonly />
+</div>
+<br />
+<br />
+    <input type="submit" value="Delete" class="btn btn-danger" /> | 
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

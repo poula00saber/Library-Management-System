@@ -1,0 +1,68 @@
+﻿@model IEnumerable<BorrowedBook>
+@{
+    ViewData["Title"] = "BorrowedBooks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<center>
+    <h1>All BorrowedBooks</h1>
+</center>
+<br />
+<br />
+<a asp-controller="BorrowedBook" asp-action="Create" class="btn btn-primary">Create New Book</a>
+<br />
+<br />
+@if (Model.Count() != 0)
+{
+
+    <table class="table table-striped table-hover">
+
+        <thead>
+        <td>@Html.DisplayNameFor(A => A.Id)</td>
+        <td>@Html.DisplayNameFor(A => A.Book.Title)</td>
+        <td>@Html.DisplayNameFor(A => A.Member.Name)</td>
+        <td>@Html.DisplayNameFor(A => A.BorrowDate)</td>
+        <td>@Html.DisplayNameFor(A => A.ReturnDate)</td>
+        <td>@Html.DisplayNameFor(A => A.IsReturned)</td>
+        <td>Details</td>
+        <td>Update</td>
+        <td>Delete</td>
+
+
+
+        </thead>
+
+
+        <tbody>
+
+            @foreach (var dept in Model)
+            {
+
+                <tr>
+                    <td>@dept.Id</td>
+                    <td>@dept.Book.Title</td>
+                    <td>@dept.Member.Name</td>
+                    <td>@dept.BorrowDate</td>
+                    <td>@dept.ReturnDate</td>
+                    <td>@dept.IsReturned</td>
+                    <partial name="_ButtonsPartialView" model="@dept.Id" />
+
+
+                </tr>
+            }
+
+        </tbody>
+
+
+    </table>
+
+}
+else
+{
+
+    <div class="alert alert-danger">
+        <h2> No BorrowedBooks</h2>
+
+    </div>
+
+}
