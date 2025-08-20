@@ -10,10 +10,8 @@ namespace Library_Management_System.Contexts.Configurations
         {
             builder.ToTable("Members");
             builder.HasKey(m => m.Id);
-            builder.Property(m => m.Id)
-                .ValueGeneratedOnAdd();
 
-            builder.Property(m => m.Name)
+            builder.Property(m => m.UserName)
               .IsRequired()
               .HasMaxLength(100);
 
@@ -35,79 +33,82 @@ namespace Library_Management_System.Contexts.Configurations
                    .IsRequired();
 
 
+            builder
+    .Property(m => m.MembershipDate)
+    .HasDefaultValueSql("GETDATE()");
+
+            builder
+                .Property(m => m.ExpiaryDate)
+                .HasDefaultValueSql("DATEADD(MONTH, 3, GETDATE())");
 
 
 
 
 
-            builder.HasData(
-            new Member 
-            { 
-                Id = 1, 
-                Name = "Sarah Johnson", 
-                Email = "sarah.johnson@example.com", 
-                PhoneNumber = "+1 (555) 123-4567",
-                DateOfBirth = new DateTime(1985, 5, 15),
-                MembershipDate = new DateTime(2025, 6, 19),
-                ExpiaryDate = new DateTime(2025, 9, 19), 
-                IsActive = true,
-            },
-            new Member 
-            { 
-                Id = 2, 
-                Name = "Michael Chen", 
-                Email = "michael.chen@example.com", 
-                PhoneNumber = "+1 (555) 987-6543",
-                DateOfBirth = new DateTime(1992, 8, 22),
-                MembershipDate = new DateTime(2025, 7, 19),
-                ExpiaryDate = new DateTime(2025, 10, 19),
-                IsActive = true,
-            },
-            new Member 
-            { 
-                Id = 3, 
-                Name = "Emma Rodriguez", 
-                Email = "emma.rodriguez@example.com", 
-                PhoneNumber = "+1 (555) 456-7890",
-                DateOfBirth = new DateTime(1978, 11, 3),
-                MembershipDate = new DateTime(2025, 8, 19),
-                ExpiaryDate = new DateTime(2025, 11, 19), 
-                IsActive = true,
-            },
-            new Member 
-            { 
-                Id = 4, 
-                Name = "David Kim", 
-                Email = "david.kim@example.com", 
-                PhoneNumber = "+1 (555) 789-0123",
-                DateOfBirth = new DateTime(1995, 2, 28),
-                MembershipDate = new DateTime(2025, 8, 5),
-                ExpiaryDate = new DateTime(2025, 11, 5),
-                IsActive = true,
-            },
-            new Member 
-            { 
-                Id = 5, 
-                Name = "Olivia Smith", 
-                Email = "olivia.smith@example.com", 
-                PhoneNumber = "+1 (555) 234-5678",
-                DateOfBirth = new DateTime(1982, 7, 10),
-                MembershipDate = new DateTime(2024, 6, 19),
-                ExpiaryDate = new DateTime(2024, 8, 19),
-                IsActive = false,
-            },
-            new Member 
-            { 
-                Id = 6, 
-                Name = "James Wilson", 
-                Email = "james.wilson@example.com", 
-                PhoneNumber = "+1 (555) 876-5432",
-                DateOfBirth = new DateTime(1990, 4, 5),
-                MembershipDate = new DateTime(2024, 11, 11),
-                ExpiaryDate = new DateTime(2025, 2, 11),
-                IsActive = false,
-            }
-        );
+
+            //    builder.HasData(
+            //    new Member
+            //    {
+            //        UserName = "Sarah Johnson",
+            //        Email = "sarah.johnson@example.com",
+            //        PhoneNumber = "+1 (555) 123-4567",
+            //        DateOfBirth = new DateTime(1985, 5, 15),
+            //        MembershipDate = new DateTime(2025, 6, 19),
+            //        ExpiaryDate = new DateTime(2025, 9, 19),
+            //        IsActive = true,
+            //    },
+            //    new Member
+            //    {
+            //        UserName = "Michael Chen",
+            //        Email = "michael.chen@example.com",
+            //        PhoneNumber = "+1 (555) 987-6543",
+            //        DateOfBirth = new DateTime(1992, 8, 22),
+            //        MembershipDate = new DateTime(2025, 7, 19),
+            //        ExpiaryDate = new DateTime(2025, 10, 19),
+            //        IsActive = true,
+            //    },
+            //    new Member
+            //    {
+            //        UserName = "Emma Rodriguez",
+            //        Email = "emma.rodriguez@example.com",
+            //        PhoneNumber = "+1 (555) 456-7890",
+            //        DateOfBirth = new DateTime(1978, 11, 3),
+            //        MembershipDate = new DateTime(2025, 8, 19),
+            //        ExpiaryDate = new DateTime(2025, 11, 19),
+            //        IsActive = true,
+            //    },
+            //    new Member
+            //    {
+            //        UserName = "David Kim",
+            //        Email = "david.kim@example.com",
+            //        PhoneNumber = "+1 (555) 789-0123",
+            //        DateOfBirth = new DateTime(1995, 2, 28),
+            //        MembershipDate = new DateTime(2025, 8, 5),
+            //        ExpiaryDate = new DateTime(2025, 11, 5),
+            //        IsActive = true,
+            //    },
+            //    new Member
+            //    {
+            //        UserName = "Olivia Smith",
+            //        Email = "olivia.smith@example.com",
+            //        PhoneNumber = "+1 (555) 234-5678",
+            //        DateOfBirth = new DateTime(1982, 7, 10),
+            //        MembershipDate = new DateTime(2024, 6, 19),
+            //        ExpiaryDate = new DateTime(2024, 8, 19),
+            //        IsActive = false,
+            //    },
+            //    new Member
+            //    {
+
+            //        UserName = "James Wilson",
+            //        Email = "james.wilson@example.com",
+            //        PhoneNumber = "+1 (555) 876-5432",
+            //        DateOfBirth = new DateTime(1990, 4, 5),
+            //        MembershipDate = new DateTime(2024, 11, 11),
+            //        ExpiaryDate = new DateTime(2025, 2, 11),
+            //        IsActive = false,
+            //    }
+            //);
 
         }
 

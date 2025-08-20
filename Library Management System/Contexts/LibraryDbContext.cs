@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Library_Management_System.Contexts
 {
-    public class LibraryDbContext : IdentityDbContext <IdentityUser , IdentityRole, string>
+    public class LibraryDbContext : IdentityDbContext <Member, IdentityRole, string>
     {
         public LibraryDbContext(DbContextOptions<LibraryDbContext> options) : base(options)
         {

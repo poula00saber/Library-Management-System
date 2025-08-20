@@ -33,5 +33,13 @@ namespace Library_Management_System.Controllers
         {
             return View();
         }
+        public Task<IActionResult> PartialDetail(int id)
+        {
+
+            var book = _booksRepo.GetAllBooksWithInclude().FirstOrDefault(x => x.Id == id);
+            if (book == null)
+                return Task.FromResult<IActionResult>(NotFound()); //404
+            return Task.FromResult<IActionResult>(PartialView("PartialDetail", book));
+        }
     }
 }

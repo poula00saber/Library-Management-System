@@ -1,0 +1,54 @@
+﻿@model Library_Management_System.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Welcome Back";
+    Layout = "_AuthLayout";
+}
+
+<form asp-action="Login" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="form-label fw-bold">Email Address</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+            <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+        </div>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Password" class="form-label fw-bold">Password</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-lock"></i></span>
+            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+        </div>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="form-group mb-3 d-flex justify-content-between align-items-center">
+        <div class="form-check">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label asp-for="RememberMe" class="form-check-label small">Remember me</label>
+        </div>
+        <a href="#" class="text-decoration-none small text-primary">Forgot Password?</a>
+    </div>
+
+    <div class="d-grid gap-2 mb-3">
+        <button type="submit" class="btn btn-auth">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+        </button>
+    </div>
+
+    <div class="text-center">
+        <p class="mb-0">
+            Don't have an account?
+            <a asp-action="Register" class="text-decoration-none fw-bold text-primary">Create One</a>
+        </p>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

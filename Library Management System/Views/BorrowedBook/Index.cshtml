@@ -20,7 +20,7 @@
         <thead>
         <td>@Html.DisplayNameFor(A => A.Id)</td>
         <td>@Html.DisplayNameFor(A => A.Book.Title)</td>
-        <td>@Html.DisplayNameFor(A => A.Member.Name)</td>
+        <td>@Html.DisplayNameFor(A => A.Member.UserName)</td>
         <td>@Html.DisplayNameFor(A => A.BorrowDate)</td>
         <td>@Html.DisplayNameFor(A => A.ReturnDate)</td>
         <td>@Html.DisplayNameFor(A => A.IsReturned)</td>
@@ -41,7 +41,7 @@
                 <tr>
                     <td>@dept.Id</td>
                     <td>@dept.Book.Title</td>
-                    <td>@dept.Member.Name</td>
+                    <td>@dept.Member.UserName</td>
                     <td>@dept.BorrowDate</td>
                     <td>@dept.ReturnDate</td>
                     <td>@dept.IsReturned</td>

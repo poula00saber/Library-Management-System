@@ -26,7 +26,7 @@ namespace Library_Management_System.Repositories
         {
             return _context.BorrowedBooks
            .Include(bb => bb.Book)
-           .Where(bb => bb.MemberId == memberId && !bb.IsReturned)
+           .Where(bb => bb.MemberId == memberId.ToString() && !bb.IsReturned)
            .ToList();
         }
 

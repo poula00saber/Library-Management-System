@@ -20,7 +20,7 @@ namespace Library_Management_System
             builder.Services.AddScoped<IBorrowedBooksRepository, BorrowedBooksRepository>();
             builder.Services.AddScoped<IBookRepository, BookRepository>();
             builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
-            builder.Services.AddIdentity<IdentityUser, IdentityRole>(conf => { 
+            builder.Services.AddIdentity<Member, IdentityRole>(conf => { 
             conf.Password.RequireDigit = true;
                 conf.Password.RequiredLength = 8;
                     

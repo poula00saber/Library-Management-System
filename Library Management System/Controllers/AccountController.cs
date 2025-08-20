@@ -6,11 +6,11 @@ namespace Library_Management_System.Controllers
 {
     public class AccountController : Controller
     {
-        private readonly UserManager<IdentityUser> userManager;
-        private readonly SignInManager<IdentityUser> signInManager;  
+        private readonly UserManager<Member> userManager;
+        private readonly SignInManager<Member> signInManager;  
         private readonly RoleManager<IdentityRole> roleManager;
 
-        public AccountController(UserManager<IdentityUser> userManager, SignInManager<IdentityUser> signInManager, RoleManager<IdentityRole> roleManager)
+        public AccountController(UserManager<Member> userManager, SignInManager<Member> signInManager, RoleManager<IdentityRole> roleManager)
         {
             this.userManager = userManager;
             this.signInManager = signInManager;
@@ -23,38 +23,75 @@ namespace Library_Management_System.Controllers
         [HttpGet]
         public IActionResult Register()
         {
+        
             return View();
         }
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public async Task<IActionResult> Register(Member member)
-        //{
-        //    if (ModelState.IsValid)
-        //    {
-        //        IdentityUser identityUser = new IdentityUser();
-        //        identityUser.UserName = member.Name;
-        //        identityUser.Email = member.Email; 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                Member member= new Member();
+                member.UserName = viewModel.Name;
+                member.Email = viewModel.Email;
+               member.PhoneNumber = viewModel.PhoneNumber;
+                member.DateOfBirth = viewModel.DateOfBirth;
 
 
-        //        IdentityResult result= await userManager.CreateAsync(identityUser, member.Pass);
-        //        if (result.Succeeded)
-        //        {
-        //            // Optionally, assign a role to the user
-        //            if (!await roleManager.RoleExistsAsync("User"))
-        //            {
-        //                await roleManager.CreateAsync(new IdentityRole("User"));
-        //            }
-        //            await userManager.AddToRoleAsync(user, "User");
-                    
-        //            return RedirectToAction("Index", "Home");
-        //        }
-        //        foreach (var error in result.Errors)
-        //        {
-        //            ModelState.AddModelError(string.Empty, error.Description);
-        //        }
-        //    }
-        //    return View(user);
-        //}
+                IdentityResult result = await userManager.CreateAsync(member, viewModel.Password);
+                if (result.Succeeded)
+                {
+                    // Optionally, assign a role to the user
+                    await signInManager.SignInAsync(member, false);
+                 //   await userManager.AddToRoleAsync(member, "User"); // Ensure the role exists
+                    return RedirectToAction("Index", "Home");
+                }
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+            return View(viewModel);
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Login(LoginViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                Member? user = await userManager.FindByNameAsync(viewModel.Email);
+                if (user != null)
+                {
+                    bool found = await userManager.CheckPasswordAsync(user, viewModel.Password);
+                    if (found)
+                    {
+                        await signInManager.PasswordSignInAsync(user, viewModel.Password, viewModel.RememberMe, false);
+                        return RedirectToAction("Index", "Home");
+                    }
+
+                    ModelState.AddModelError("password", "password is incorrect.");
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, "User not found.");
+                }
+            }
+            return View(viewModel);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await signInManager.SignOutAsync();
+            return RedirectToAction("Login", "Account");
+        }
 
     }
 }
